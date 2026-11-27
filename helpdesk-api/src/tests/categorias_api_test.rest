@@ -1,0 +1,54 @@
+@baseURL = http://localhost:3000
+@id_da_categoria = 3
+
+### LISTAR TODAS AS CATEGORIAS
+GET {{baseURL}}/categorias
+Accept: application/json
+
+### LISTAR UMA CATEGORIA PELO ID
+GET {{baseURL}}/categorias/{{id_da_categoria}}
+Accept: application/json
+
+### CRIAR UMA NOVA CATEGORIA
+POST {{baseURL}}/categorias
+Content-Type: application/json
+
+{
+ "nome": "Dúvidas sobre Pagamento",
+ "descricao": "Problemas com cartão de crédito, geração de boleto, estorno ou confirmação de Pix."
+}
+
+### CRIAR CATEGORIA COM NOME REPETIDO
+POST {{baseURL}}/categorias
+Content-Type: application/json
+
+{
+ "nome": "Dúvidas sobre Pagamento",
+ "descricao": "Problemas com cartão de crédito, geração de boleto, estorno ou confirmação de Pix."
+}
+
+### ATUALIZAR UMA CATEGORIA EXISTENTE
+PUT {{baseURL}}/categorias/{{id_da_categoria}}
+Content-Type: application/json
+
+{
+ "nome": "Entrega e Frete",
+ "descricao": "Atraso no envio, código de rastreamento inválido, alteração de endereço ou extravio."
+}
+
+### ATUALIZAR UMA CATEGORIA INEXISTENTE
+PUT {{baseURL}}/categorias/9999
+Content-Type: application/json
+
+{
+ "nome": "Categoria Inexistente",
+ "descricao": "Descricao Inexistente"
+}
+
+### DELETAR UMA CATEGORIA EXISTENTE
+DELETE {{baseURL}}/categorias/{{id_da_categoria}}
+Accept: application/json
+
+### DELETAR UMA CATEGORIA INEXISTENTE
+DELETE {{baseURL}}/categorias/9999
+Accept: application/json

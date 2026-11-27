@@ -1,0 +1,54 @@
+@baseURL = http://localhost:3000
+@id_do_tecnico = 3
+
+### LISTAR TODOS OS TÉCNICOS
+GET {{baseURL}}/tecnicos
+Accept: application/json
+
+### LISTAR UM TÉCNICO PELO ID
+GET {{baseURL}}/tecnicos/{{id_do_tecnico}}
+Accept: application/json
+
+### CRIAR UM NOVO TÉCNICO
+POST {{baseURL}}/tecnicos
+Content-Type: application/json
+
+{
+ "nome": "Rafael Oliveira",
+ "email": "rafael.oliveira@suporte.com"
+}
+
+### CRIAR UM TÉCNICO COM EMAIL REPETIDO
+POST {{baseURL}}/tecnicos
+Content-Type: application/json
+
+{
+ "nome": "Rafael Oliveira",
+ "email": "rafael.oliveira@suporte.com"
+}
+
+### ATUALIZAR UM TÉCNICO EXISTENTE
+PUT {{baseURL}}/tecnicos/{{id_do_tecnico}}
+Content-Type: application/json
+
+{
+ "nome": "Juliana Almeida",
+ "email": "juliana.almeida@suporte.com"
+}
+
+### ATUALIZAR UM TÉCNICO INEXISTENTE
+PUT {{baseURL}}/tecnicos/9999
+Content-Type: application/json
+
+{
+ "nome": "Tecnico Inexistente",
+ "email": "Email Inexistente"
+}
+
+### DELETAR UM TÉCNICO EXISTENTE
+DELETE {{baseURL}}/tecnicos/{{id_do_tecnico}}
+Accept: application/json
+
+### DELETAR UM TÉCNICO INEXISTENTE
+DELETE {{baseURL}}/tecnicos/9999
+Accept: application/json

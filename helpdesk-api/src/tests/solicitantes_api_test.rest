@@ -1,0 +1,58 @@
+@baseURL = http://localhost:3000
+@id_do_solicitante = 3
+
+### LISTAR TODOS OS SOLICITANTES
+GET {{baseURL}}/solicitantes
+Accept: application/json
+
+### LISTAR UM CHAMADO PELO ID
+GET {{baseURL}}/solicitantes/{{id_do_solicitante}}
+Accept: application/json
+
+### CRIAR UM NOVO SOLICITANTE
+POST {{baseURL}}/solicitantes
+Content-Type: application/json
+
+{
+ "nome": "Camila Nogueira",
+ "email": "camila.nogueira@empresa.com",
+ "setor": "Recursos Humanos"
+}
+
+### CRIAR UM SOLICITANTE COM EMAIL REPETIDO
+POST {{baseURL}}/solicitantes
+Content-Type: application/json
+
+{
+ "nome": "Camila Nogueira",
+ "email": "camila.nogueira@empresa.com",
+ "setor": "Recursos Humanos"
+}
+
+### ATUALIZAR UM SOLICITANTE EXISTENTE
+PUT {{baseURL}}/solicitantes/{{id_do_solicitante}}
+Content-Type: application/json
+
+{
+ "nome": "Lucas Mendes",
+ "email": "lucas.mendes@empresa.com",
+ "setor": "Financeiro & Contabilidade"
+}
+
+### ATUALIZAR UM SOLICITANTE INEXISTENTE
+PUT {{baseURL}}/solicitantes/9999
+Content-Type: application/json
+
+{
+ "nome": "Solicitante Inexistente",
+ "email": "Email Inexistente",
+ "setor": "Setor Inexistente"
+}
+
+### DELETAR UM SOLICITANTE EXISTENTE
+DELETE {{baseURL}}/solicitantes/{{id_do_solicitante}}
+Accept: application/json
+
+### DELETAR UM SOLICITANTE INEXISTENTE
+DELETE {{baseURL}}/solicitantes/9999
+Accept: application/json

@@ -1,0 +1,130 @@
+@baseURL = http://localhost:3000
+@id_do_chamado = 3
+
+### LISTAR TODOS OS CHAMADOS
+GET {{baseURL}}/chamados
+Accept: application/json
+
+### LISTAR UM CHAMADO PELO ID
+GET {{baseURL}}/chamados/{{id_do_chamado}}
+Accept: application/json
+
+### CRIAR UM NOVO CHAMADO
+POST {{baseURL}}/chamados
+Content-Type: application/json
+
+{
+ "titulo": "VPN não conecta no home office",
+ "descricao": "Ao tentar autenticar no cliente VPN, aparece erro de tempo limite excedido.",
+ "prioridade": "ALTA",
+ "status": "ABERTO",
+ "solucao": "NULL",
+ "solicitante_id": "1",
+ "categoria_id": "2",
+ "tecnico_id": "NULL"
+}
+### ATUALIZAR UM CHAMADO EXISTENTE
+PUT {{baseURL}}/chamados/{{id_do_chamado}}
+Content-Type: application/json
+
+
+{
+ "titulo": "Tela azul ao abrir planilhas pesadas",
+ "descricao": "O notebook reinicia sozinho com erro crítico sempre que abro arquivos grandes no Excel.",
+ "prioridade": "ALTA",
+ "status": "ABERTO",
+ "solucao": "NULL",
+ "solicitante_id": "2",
+ "categoria_id": "1",
+ "tecnico_id": "4"
+}
+
+### ATUALIZAR UM CHAMADO INEXISTENTE
+GET {{baseURL}}/chamados/9999
+Content-Type: application/json
+
+{
+"titulo": "Titulo Inexistente",
+ "descricao": "Descrição Inexistente",
+ "prioridade": "ALTA",
+ "status": "ABERTO",
+ "solucao": "NULL",
+ "solicitante_id": "2",
+ "categoria_id": "1",
+ "tecnico_id": "NULL"
+}
+
+### DELETAR UM CHAMADO EXISTENTE
+DELETE {{baseURL}}/chamados/{{id_do_chamado}}
+Accept: application/json
+
+### DELETAR UM CHAMADO INEXISTENTE
+DELETE {{baseURL}}/chamados/9999
+Accept: application/json
+
+### CRIANDO UM CHAMADO COM PRIORIDADE INCORRETO
+POST {{baseURL}}/chamados
+Content-Type: application/json
+
+{
+ "titulo": "VPN não conecta no home office",
+ "descricao": "Ao tentar autenticar no cliente VPN, aparece erro de tempo limite excedido.",
+ "prioridade": "LOGO",
+ "status": "",
+ "solucao": "NULL",
+ "solicitante_id": "1",
+ "categoria_id": "2",
+ "tecnico_id": "NULL"
+}
+
+### ATUALIZANDO UM CHAMADO COM STATUS INCORRETO
+
+PUT {{baseURL}}/chamados/{{id_do_chamado}}
+Content-Type: application/json
+
+{
+ "titulo": "Tela azul ao abrir planilhas pesadas",
+ "descricao": "O notebook reinicia sozinho com erro crítico sempre que abro arquivos grandes no Excel.",
+ "prioridade": "ALTA",
+ "status": "FECHADO",
+ "solucao": "NULL",
+ "solicitante_id": "2",
+ "categoria_id": "1",
+ "tecnico_id": "4"
+}
+
+### ATUALIZANDO UM CHAMADO COM STATUS EM_ANDAMENTO SEM INFORMAR O TÉCNICO ATRIBUIDO
+
+PUT {{baseURL}}/chamados/{{id_do_chamado}}
+Content-Type: application/json
+
+{
+ "titulo": "Tela azul ao abrir planilhas pesadas",
+ "descricao": "O notebook reinicia sozinho com erro crítico sempre que abro arquivos grandes no Excel.",
+ "prioridade": "ALTA",
+ "status": "EM_ATENDIMENTO",
+ "solucao": "NULL",
+ "solicitante_id": "2",
+ "categoria_id": "1",
+ "tecnico_id": ""
+}
+
+### ATUALIZANDO UM CHAMADO COM STATUS CONCLUIDO SEM INFORMAR A SOLUÇÃO REALIZADA
+
+PUT {{baseURL}}/chamados/{{id_do_chamado}}
+Content-Type: application/json
+
+{
+ "titulo": "Tela azul ao abrir planilhas pesadas",
+ "descricao": "O notebook reinicia sozinho com erro crítico sempre que abro arquivos grandes no Excel.",
+ "prioridade": "ALTA",
+ "status": "CONCLUIDO",
+ "solucao": "",
+ "solicitante_id": "2",
+ "categoria_id": "1",
+ "tecnico_id": "1"
+}
+
+### RELATÓRIO: QUANTIDADE DE CHAMADOS POR STATUS
+GET {{baseURL}}/relatorios/chamados-por-status
+Accept: application/json
