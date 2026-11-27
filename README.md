@@ -41,7 +41,7 @@ HelpDesk_4.0
 
 1. **Clone o repositório:**
    Pressione (Ctrl+")
-   git clone <URL_DO_SEU_REPOSITORIO>
+   git clone <https://github.com/EmperorDark711/HELPDESK_4.0X>
    cd HelpDesk_4.0
 
 2. **Instale as dependências:**
