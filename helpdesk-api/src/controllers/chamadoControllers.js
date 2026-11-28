@@ -19,6 +19,24 @@ class ChamadoController {
     } catch(error) {
         res.status(404).json({ error: error.message });
     }
+    // MÉTODO PARA QUANTIFICAR CHAMADOS PELO STATUS
+    static async getResumoStatus(req, res) {
+        try {
+            const resumoS = await ChamadoService.getQuantidadePorStatus();
+            res.json(resumoS);
+        } catch (error) {
+            res.status(500).json({ error: error.message });
+        }
+    }
+    // MÉTODO PARA QUANTIFICAR CHAMADOS PELA PRIORIDADE
+    static async getResumoPrioridade(req, res) {
+        try {
+            const resumoP = await ChamadoService.getQuantidadePorPrioridade();
+            res.json(resumoP);
+        } catch (error) {
+            res.status(500).json({ error: error.message });
+        }
+    }
     // MÉTODO PARA CRIAR UM CHAMADO
     static async create(req, res) {
         try {
@@ -46,14 +64,6 @@ class ChamadoController {
             res.json({ message: 'Chamado deletado com sucesso.' });
         } catch (error) {
             res.status(400).json({ error: error.message });
-        }
-    }
-    static async getResumoStatus(req, res) {
-        try {
-            const resumo = await ChamadoService.getQuantidadePorStatus();
-            res.json(resumo);
-        } catch (error) {
-            res.status(500).json({ error: error.message });
         }
     }
 

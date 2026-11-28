@@ -33,6 +33,20 @@ class ChamadoModel {
             [id]);
         return rows[0];
     }
+    // QUANTIFICAR CHAMADOS PELO STATUS
+    static async countByStatus() {
+        const [rows] = await db.query(
+            'SELECT status, COUNT(*) AS total FROM chamados GROUP BY status'
+        );
+        return rows;
+    }
+    // QUANTIFICAR CHAMADOS PELA PRIORIDADE
+    static async countByPriority() {
+        const [rows] = await db.query(
+            'SELECT prioridade, COUNT(*) AS total FROM chamados GROUP BY prioridade'
+        );
+        return rows;
+    }
     // CRIAR UM NOVO CHAMADO
     static async create(chamado) {
         const { titulo, descricao, prioridade, status, solicitante_id, categoria_id } = chamado;
@@ -52,13 +66,6 @@ class ChamadoModel {
         const [result] = await db.query('DELETE FROM chamados WHERE id = ?',
             [id]);
         return result.affectedRows;
-    }
-
-    static async countByStatus() {
-        const [rows] = await db.query(
-            'SELECT status, COUNT(*) AS total FROM chamados GROUP BY status'
-        );
-        return rows;
     }
 }
 

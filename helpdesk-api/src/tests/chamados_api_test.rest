@@ -9,6 +9,32 @@ Accept: application/json
 GET {{baseURL}}/chamados/{{id_do_chamado}}
 Accept: application/json
 
+### FILTRAR CHAMADOS PELO STATUS EM ABERTO
+GET {{baseURL}}/chamados?status=ABERTO
+
+### FILTRAR CHAMADOS PELO STATUS EM ATENDIMENTO
+GET {{baseURL}}/chamados?status=EM_ATENDIMENTO
+
+### FILTRAR CHAMADOS PELO STATUS CONCLUÍDOS
+GET {{baseURL}}/chamados?status=CONCLUIDO
+
+### FILTRAR CHAMADOS PELA PRIORIDADE BAIXA
+GET {{baseURL}}/chamados?prioridade=BAIXA
+
+### FILTRAR CHAMADOS PELA PRIORIDADE MÉDIA
+GET {{baseURL}}/chamados?prioridade=MEDIA
+
+### FILTRAR CHAMADOS PELA PRIORIDADE ALTA
+GET {{baseURL}}/chamados?prioridade=ALTA
+
+### RELATÓRIO: QUANTIDADE DE CHAMADOS PELO STATUS
+GET {{baseURL}}/relatorios/chamados-por-status
+Accept: application/json
+
+### RELATÓRIO: QUANTIDADE DE CHAMADOS PELA PRIORIDADE
+GET {{baseURL}}/relatorios/chamados-por-prioridade
+Accept: application/json
+
 ### CRIAR UM NOVO CHAMADO
 POST {{baseURL}}/chamados
 Content-Type: application/json
@@ -124,7 +150,3 @@ Content-Type: application/json
  "categoria_id": "1",
  "tecnico_id": "1"
 }
-
-### RELATÓRIO: QUANTIDADE DE CHAMADOS POR STATUS
-GET {{baseURL}}/relatorios/chamados-por-status
-Accept: application/json

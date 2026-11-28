@@ -18,6 +18,14 @@ class ChamadoService {
         }
         return chamado;
     }
+    // FILTRAR QUANTIDADES DE CHAMADOS PELO STATUS
+    static async getQuantidadePorStatus() {
+        return await ChamadoModel.countByStatus();
+    }
+    // FILTRAR QUANTIDADES DE CHAMADOS PELA PRIORIDADE
+    static async getQuantidadePorPrioridade() {
+        return await ChamadoModel.countByPriority();
+    }
     // CRIAR UM NOVO CHAMADO
     static async createChamado(chamado) {
         if (
@@ -41,10 +49,6 @@ class ChamadoService {
             throw new Error("Categoria não encontrada.");
         }
         return await ChamadoModel.create(chamado);
-    }
-    // FILTRAR QUANTIDADES DE CHAMADOS POR STATUS
-    static async getQuantidadePorStatus() {
-        return await ChamadoModel.countByStatus();
     }
     // ATUALIZAR UM CHAMADO EXISTENTE PELO ID
     static async updateChamado(id, chamado) {
