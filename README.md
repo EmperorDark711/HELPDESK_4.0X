@@ -44,14 +44,11 @@ HelpDesk_4.0
    git clone <https://github.com/EmperorDark711/HELPDESK_4.0X>
    cd HelpDesk_4.0
 
-2. **Instale as dependências:**
-   
-
-3. **Configure o Banco de Dados MySQL:**
+2. **Configure o Banco de Dados MySQL:**
    * Acesse seu cliente MySQL (Workbench, DBeaver ou terminal).
    * Execute os scripts localizados na pasta `src/database/` para criar o banco `helpdesk_db`, as tabelas (`categorias`, `tecnicos`, `solicitantes`, `chamados`) e inserir os dados iniciais.
 
-4. **Configure as variáveis de ambiente:**
+3. **Configure as variáveis de ambiente:**
    * Crie um arquivo `.env` na raiz do projeto (baseado no `.env_exemplo`) e preencha com suas credenciais:
 
    .env_exemplo
@@ -63,7 +60,7 @@ HelpDesk_4.0
    DB_DATABASE=helpdesk_db
    DB_PORT=3306
 
-5. **Inicie o servidor:**
+4. **Inicie o servidor:**
    Pressione (Ctrl+")
    digite (npm run dev)
    Pressione (ENTER)
